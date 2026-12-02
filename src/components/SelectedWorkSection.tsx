@@ -169,7 +169,7 @@ export function SelectedWorkSection() {
   return (
     <section
       id="work"
-      className="glass-sheet-light relative -mt-6 rounded-t-[36px] px-4 py-20 text-[#121110] sm:rounded-t-[48px] sm:px-6 sm:py-28"
+      className="glass-sheet-light relative scroll-mt-20 rounded-t-[34px] px-4 pb-28 pt-20 text-[#121110] sm:rounded-t-[44px] sm:px-6 sm:pb-32 sm:pt-24"
     >
       <div className="mx-auto max-w-6xl">
         <motion.div

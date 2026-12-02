@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
 import { TESTIMONIALS } from '@/lib/studio-data';
 import { SpotlightGlassCard } from './SpotlightGlassCard';
 import { CountUpMetric } from './CountUpMetric';
@@ -54,10 +54,16 @@ export function ContactFooterSection() {
 
       const data = await res.json().catch(() => null);
       if (!res.ok || data?.success === 'false') {
-        setError(
-          data?.message ||
-            'Could not deliver right now. Please email rasya.hmmz@gmail.com directly.'
-        );
+        const msg = String(data?.message || '');
+        if (msg.toLowerCase().includes('activation')) {
+          setError(
+            'One-time verification is in progress. Please check the inbox of rasya.hmmz@gmail.com to activate this form, or email us directly.'
+          );
+        } else {
+          setError(
+            'We could not send your message just now. Please try again in a moment or reach out directly to rasya.hmmz@gmail.com.'
+          );
+        }
         return;
       }
 
@@ -77,7 +83,7 @@ export function ContactFooterSection() {
       {/* Champagne-Obsidian Editorial Banner + Testimonials */}
       <section
         id="testimonials"
-        className="glass-sheet-light relative -mt-6 rounded-t-[36px] px-4 py-20 text-[#121110] sm:rounded-t-[48px] sm:px-6 sm:py-28"
+        className="glass-sheet-light relative -mt-6 scroll-mt-20 rounded-t-[34px] px-4 pb-28 pt-20 text-[#121110] sm:rounded-t-[44px] sm:px-6 sm:pb-32 sm:pt-24"
       >
         <div className="mx-auto max-w-6xl">
           <motion.div
@@ -169,10 +175,10 @@ export function ContactFooterSection() {
       {/* Dark Editorial Contact & Giant Wordmark Footer */}
       <footer
         id="contact"
-        className="relative -mt-6 rounded-t-[36px] bg-[#0b0c10]/85 px-4 pb-28 pt-24 text-white backdrop-blur-3xl sm:rounded-t-[48px] sm:px-6 sm:pt-28"
+        className="relative -mt-6 scroll-mt-20 rounded-t-[34px] bg-[#0b0c10]/94 px-4 pb-28 pt-20 text-white backdrop-blur-3xl sm:rounded-t-[44px] sm:px-6 sm:pt-24"
       >
         <div className="mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.15fr]">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.95fr_1.15fr]">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -183,21 +189,24 @@ export function ContactFooterSection() {
                 Start a Conversation
               </p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
-                Ready to get{' '}
-                <span className="font-serif font-normal italic text-[#e7cca1]">started?</span>
+                Let&apos;s build something{' '}
+                <span className="font-serif font-normal italic text-[#e7cca1]">meaningful.</span>
               </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">
-                Tell us about your brand, product, or timeline. We respond within 24 hours with a
-                clear scope and creative direction.
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-white/65">
+                Share a brief note about your goals or ideas. There is no obligation — we respond
+                personally within 24 hours with a thoughtful plan.
               </p>
-              <div className="mt-8 space-y-2 font-mono text-xs text-white/50">
+              <div className="mt-8 space-y-2.5 text-xs text-white/55">
                 <a
                   href="mailto:rasya.hmmz@gmail.com"
-                  className="inline-block text-white/80 transition hover:text-[#e7cca1]"
+                  className="inline-block font-mono text-white/85 transition hover:text-[#e7cca1]"
                 >
                   rasya.hmmz@gmail.com
                 </a>
-                <p>Available for Q2 / Q3 2026 commissions</p>
+                <p className="flex items-center gap-2 text-white/50">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-[#d6b483]" />
+                  <span>Your information is kept strictly private and never shared.</span>
+                </p>
               </div>
             </motion.div>
 
@@ -301,23 +310,30 @@ export function ContactFooterSection() {
                       </div>
                     )}
 
-                    <button
-                      type="submit"
-                      disabled={sending}
-                      className="btn-champagne inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold disabled:opacity-60 sm:w-auto"
-                    >
-                      {sending ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                          <span>Sending...</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>Send Inquiry</span>
-                          <ArrowUpRight className="h-4 w-4" />
-                        </>
-                      )}
-                    </button>
+                    <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                      <button
+                        type="submit"
+                        disabled={sending}
+                        className="btn-champagne inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold disabled:opacity-60 sm:w-auto"
+                      >
+                        {sending ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            <span>Sending safely...</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>Send Inquiry</span>
+                            <ArrowUpRight className="h-4 w-4" />
+                          </>
+                        )}
+                      </button>
+
+                      <span className="inline-flex items-center gap-1.5 text-[11px] text-white/45">
+                        <ShieldCheck className="h-3.5 w-3.5 text-[#d6b483]/80" />
+                        Private &amp; spam-free · Reply within 24h
+                      </span>
+                    </div>
                   </form>
                 )}
               </SpotlightGlassCard>

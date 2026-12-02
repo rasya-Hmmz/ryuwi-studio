@@ -23,8 +23,8 @@ export function DisciplinesSection() {
   }
 
   return (
-    <section id="disciplines" className="relative px-4 py-24 sm:px-6 sm:py-32">
-      <div className="glass-card-dark mx-auto max-w-6xl rounded-[34px] p-6 sm:p-10">
+    <section id="disciplines" className="relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28">
+      <div className="glass-card-dark mx-auto max-w-6xl rounded-[32px] p-6 sm:p-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -118,15 +118,14 @@ export function DisciplinesSection() {
                       transition={{ duration: 0.32, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <div className="mt-5 grid grid-cols-1 gap-4 pt-2 md:grid-cols-[0.4fr_1.4fr_2fr_auto]">
-                        <div className="hidden md:block" />
-                        <p className="text-sm leading-relaxed text-white/75 md:col-span-2">
+                      <div className="mt-4 space-y-3 border-t border-white/10 pt-4 md:pl-[10%]">
+                        <p className="max-w-2xl text-sm leading-relaxed text-white/75">
                           {item.summary}
                         </p>
-                        <div className="flex flex-wrap gap-2 md:col-start-2 md:col-span-2">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
                           {item.deliverables.map((d) => (
-                            <span key={d} className="font-mono text-[11px] text-[#e7cca1]/80">
-                              · {d}
+                            <span key={d} className="font-mono text-[11px] text-[#e7cca1]/85">
+                              • {d}
                             </span>
                           ))}
                         </div>
