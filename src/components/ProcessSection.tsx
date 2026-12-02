@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PROCESS_STEPS } from '@/lib/studio-data';
 import { SpotlightGlassCard } from './SpotlightGlassCard';
+import { ProjectEstimator } from './ProjectEstimator';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -119,6 +120,8 @@ export function ProcessSection() {
             })}
           </div>
         </div>
+
+        <ProjectEstimator />
       </div>
     </section>
   );

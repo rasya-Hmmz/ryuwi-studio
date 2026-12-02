@@ -26,8 +26,19 @@ export function ContactFooterSection() {
         setSubmitted(false);
       }
     }
+    function onApplyEstimate(e: Event) {
+      const detail = (e as CustomEvent<{ scope: string; message: string }>).detail;
+      if (detail?.scope) setScope(detail.scope);
+      if (detail?.message) setMessage(detail.message);
+      setSubmitted(false);
+      setError('');
+    }
     window.addEventListener('kova:select-scope', onSelectScope);
-    return () => window.removeEventListener('kova:select-scope', onSelectScope);
+    window.addEventListener('ryuwi:apply-estimate', onApplyEstimate);
+    return () => {
+      window.removeEventListener('kova:select-scope', onSelectScope);
+      window.removeEventListener('ryuwi:apply-estimate', onApplyEstimate);
+    };
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {
