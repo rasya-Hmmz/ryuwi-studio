@@ -1,3 +1,4 @@
+import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 import { FloatingNav } from '@/components/FloatingNav';
 import { SpatialDock } from '@/components/SpatialDock';
 import { HeroClient } from '@/components/HeroClient';
@@ -12,12 +13,14 @@ export default function HomePage() {
     <div className="min-h-screen text-white">
       <FloatingNav />
       <SpatialDock />
-      <HeroClient />
-      <DisciplinesSection />
-      <BeforeAfterShowcase />
-      <SelectedWorkSection />
-      <ProcessSection />
-      <ContactFooterSection />
+      <SmoothScrollProvider>
+        <HeroClient />
+        <DisciplinesSection />
+        <BeforeAfterShowcase />
+        <SelectedWorkSection />
+        <ProcessSection />
+        <ContactFooterSection />
+      </SmoothScrollProvider>
     </div>
   );
 }
