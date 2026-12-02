@@ -7,8 +7,20 @@ import { DISCIPLINES } from '@/lib/studio-data';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+const DISCIPLINE_TO_SCOPE: Record<string, string> = {
+  'web-design': 'Web Design & Development',
+  development: 'Web Design & Development',
+  'brand-identity': 'Brand Identity',
+  'motion-systems': 'Motion',
+};
+
 export function DisciplinesSection() {
   const [activeId, setActiveId] = useState<string>(DISCIPLINES[0].id);
+
+  function handleSelectDiscipline(id: string) {
+    const scope = DISCIPLINE_TO_SCOPE[id] ?? 'Web Design & Development';
+    window.dispatchEvent(new CustomEvent('kova:select-scope', { detail: scope }));
+  }
 
   return (
     <section id="disciplines" className="relative px-4 py-24 sm:px-6 sm:py-32">
@@ -77,17 +89,24 @@ export function DisciplinesSection() {
                     ))}
                   </div>
 
-                  <motion.span
+                  <motion.a
+                    href="#contact"
+                    title={`Inquire about ${item.title}`}
+                    aria-label={`Inquire about ${item.title}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleSelectDiscipline(item.id);
+                    }}
                     animate={{ rotate: isActive ? 0 : -45, scale: isActive ? 1.05 : 1 }}
                     transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                     className={`hidden h-10 w-10 items-center justify-center rounded-full border transition-colors md:flex ${
                       isActive
-                        ? 'border-[#d6b483] bg-[#d6b483] text-[#09090b]'
+                        ? 'border-[#d6b483] bg-[#d6b483] text-[#09090b] hover:brightness-110'
                         : 'border-white/15 text-white/40 group-hover:border-white/40 group-hover:text-white'
                     }`}
                   >
                     <ArrowRight className="h-4 w-4" />
-                  </motion.span>
+                  </motion.a>
                 </div>
 
                 <AnimatePresence initial={false}>

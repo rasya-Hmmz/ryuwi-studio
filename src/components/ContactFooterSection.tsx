@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { TESTIMONIALS } from '@/lib/studio-data';
@@ -15,6 +15,18 @@ export function ContactFooterSection() {
   const [scope, setScope] = useState('Web Design & Development');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    function onSelectScope(e: Event) {
+      const detail = (e as CustomEvent<string>).detail;
+      if (typeof detail === 'string' && detail) {
+        setScope(detail);
+        setSubmitted(false);
+      }
+    }
+    window.addEventListener('kova:select-scope', onSelectScope);
+    return () => window.removeEventListener('kova:select-scope', onSelectScope);
+  }, []);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
