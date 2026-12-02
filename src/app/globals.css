@@ -47,13 +47,13 @@ body {
     inset 1px 0 0 rgba(255, 255, 255, 0.09);
 }
 
-/* Translucent Warm Alabaster iOS Glass Sheet (GPU-fast, zero scroll lag) */
+/* Clean Opaque Alabaster Sheet — razor-sharp rounded corners with zero overlap seam */
 .glass-sheet-light {
-  background: linear-gradient(155deg, rgba(246, 243, 238, 0.94) 0%, rgba(238, 233, 224, 0.9) 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.88);
+  background: linear-gradient(180deg, #f5f3ef 0%, #edeae3 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    0 -20px 60px -24px rgba(0, 0, 0, 0.42),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    0 -24px 60px -24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .glass-card-light {
@@ -130,9 +130,19 @@ body {
 *::-webkit-scrollbar-track {
   background: transparent;
 }
-*::-webkit-scrollbar-thumb {
-  background: rgba(214, 180, 131, 0.35);
-  border-radius: 9999px;
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(214, 180, 131, 0.55);
+}
+
+/* Prevent ugly browser autofill white/blue box on dark glass inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: #f8f7f4 !important;
+  caret-color: #f8f7f4;
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  transition: background-color 999999s ease-in-out 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {

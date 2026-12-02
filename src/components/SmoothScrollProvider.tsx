@@ -63,11 +63,11 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
         }}
       />
 
-      {/* Sleek VisionOS Spatial Entrance (subtle de-blur + zoom-in, zero cheesy loader) */}
+      {/* Sleek VisionOS Spatial Entrance — clears filter/transform cleanly after entrance */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.985, filter: 'blur(8px)' }}
-        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-        transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
       </motion.div>

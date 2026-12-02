@@ -24,7 +24,7 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className="relative -mt-6 scroll-mt-20 rounded-t-[34px] bg-[#0b0c10]/92 px-4 pb-28 pt-20 text-white backdrop-blur-3xl sm:rounded-t-[44px] sm:px-6 sm:pb-32 sm:pt-24"
+      className="relative -mt-8 scroll-mt-20 rounded-t-[36px] border-t border-white/10 bg-[#0a0b0f] px-4 pb-32 pt-20 text-white shadow-[0_-24px_60px_-24px_rgba(0,0,0,0.55)] sm:rounded-t-[44px] sm:px-6 sm:pb-36 sm:pt-24"
     >
       <div className="mx-auto max-w-6xl">
         <motion.div

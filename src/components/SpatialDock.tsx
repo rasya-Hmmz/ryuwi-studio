@@ -50,12 +50,12 @@ export function SpatialDock() {
       {/* Sleek iOS Liquid Glass Bottom Pill Dock */}
       <motion.nav
         aria-label="Quick section dock"
-        initial={{ y: 28, opacity: 0 }}
+        initial={{ y: 24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.35, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed bottom-5 left-1/2 z-40 hidden -translate-x-1/2 sm:block"
+        className="fixed bottom-4 left-1/2 z-40 hidden -translate-x-1/2 sm:block"
       >
-        <div className="glass-nav-dark flex items-center gap-1 rounded-full p-1.5">
+        <div className="glass-nav-dark flex items-center gap-1 rounded-full p-1">
           {SECTIONS.map((sec) => {
             const isActive = active === sec.id;
             return (
@@ -63,7 +63,7 @@ export function SpatialDock() {
                 key={sec.id}
                 href={`#${sec.id}`}
                 onClick={() => setActive(sec.id)}
-                className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                className={`relative rounded-full px-3.5 py-1 text-[11px] font-medium transition-colors ${
                   isActive ? 'text-[#09090b]' : 'text-white/70 hover:text-white'
                 }`}
               >
