@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { TESTIMONIALS } from '@/lib/studio-data';
 import { SpotlightGlassCard } from './SpotlightGlassCard';
 import { CountUpMetric } from './CountUpMetric';
@@ -14,6 +14,8 @@ export function ContactFooterSection() {
   const [email, setEmail] = useState('');
   const [scope, setScope] = useState('Web Design & Development');
   const [message, setMessage] = useState('');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -28,12 +30,46 @@ export function ContactFooterSection() {
     return () => window.removeEventListener('kova:select-scope', onSelectScope);
   }, []);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSubmitted(true);
-    setName('');
-    setEmail('');
-    setMessage('');
+    setError('');
+    setSending(true);
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/rasya.hmmz@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          project_focus: scope,
+          message,
+          _subject: `[RYUWI Studio] New ${scope} inquiry from ${name}`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+
+      const data = await res.json().catch(() => null);
+      if (!res.ok || data?.success === 'false') {
+        setError(
+          data?.message ||
+            'Could not deliver right now. Please email rasya.hmmz@gmail.com directly.'
+        );
+        return;
+      }
+
+      setSubmitted(true);
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      setError('Network error while sending. Please email rasya.hmmz@gmail.com directly.');
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -177,10 +213,10 @@ export function ContactFooterSection() {
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#d6b483]/15 text-[#e7cca1]">
                       <CheckCircle2 className="h-6 w-6" />
                     </span>
-                    <h3 className="mt-4 text-lg font-semibold text-white">Inquiry received</h3>
+                    <h3 className="mt-4 text-lg font-semibold text-white">Inquiry sent</h3>
                     <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-white/60">
-                      Thank you for reaching out. This is an interactive studio showcase crafted by
-                      Rasya.
+                      Your message has been delivered to Rasya at rasya.hmmz@gmail.com. We&apos;ll
+                      respond within 24 hours.
                     </p>
                     <button
                       type="button"
@@ -259,12 +295,28 @@ export function ContactFooterSection() {
                       />
                     </div>
 
+                    {error && (
+                      <div className="rounded-xl border border-rose-400/35 bg-rose-500/15 px-3.5 py-2.5 text-xs text-rose-300">
+                        {error}
+                      </div>
+                    )}
+
                     <button
                       type="submit"
-                      className="btn-champagne inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold sm:w-auto"
+                      disabled={sending}
+                      className="btn-champagne inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold disabled:opacity-60 sm:w-auto"
                     >
-                      <span>Send Inquiry</span>
-                      <ArrowUpRight className="h-4 w-4" />
+                      {sending ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          <span>Sending...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Send Inquiry</span>
+                          <ArrowUpRight className="h-4 w-4" />
+                        </>
+                      )}
                     </button>
                   </form>
                 )}
