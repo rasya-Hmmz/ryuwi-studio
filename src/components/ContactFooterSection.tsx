@@ -143,7 +143,12 @@ export function ContactFooterSection() {
                 clear scope and creative direction.
               </p>
               <div className="mt-8 space-y-2 font-mono text-xs text-white/50">
-                <p>hello@kovastudio.design</p>
+                <a
+                  href="mailto:hello@kovastudio.design"
+                  className="inline-block text-white/75 transition hover:text-[#e7cca1]"
+                >
+                  hello@kovastudio.design
+                </a>
                 <p>Available for Q2 / Q3 2026 commissions</p>
               </div>
             </motion.div>
