@@ -20,7 +20,7 @@ export function BeforeAfterShowcase() {
   }
 
   return (
-    <section className="relative bg-[#09090b] px-4 py-20 text-white sm:px-6 sm:py-28">
+    <section className="relative px-4 py-20 text-white sm:px-6 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

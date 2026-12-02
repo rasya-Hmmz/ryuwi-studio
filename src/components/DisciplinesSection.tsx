@@ -11,8 +11,8 @@ export function DisciplinesSection() {
   const [activeId, setActiveId] = useState<string>(DISCIPLINES[0].id);
 
   return (
-    <section id="disciplines" className="relative bg-[#09090b] px-4 py-24 sm:px-6 sm:py-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="disciplines" className="relative px-4 py-24 sm:px-6 sm:py-32">
+      <div className="glass-card-dark mx-auto max-w-6xl rounded-[34px] p-6 sm:p-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}

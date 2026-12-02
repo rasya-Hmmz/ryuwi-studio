@@ -29,7 +29,7 @@ export function ContactFooterSection() {
       {/* Champagne-Obsidian Editorial Banner + Testimonials */}
       <section
         id="testimonials"
-        className="relative -mt-6 rounded-t-[36px] bg-[#f4f2ee] px-4 py-20 text-[#121110] sm:rounded-t-[48px] sm:px-6 sm:py-28"
+        className="glass-sheet-light relative -mt-6 rounded-t-[36px] px-4 py-20 text-[#121110] sm:rounded-t-[48px] sm:px-6 sm:py-28"
       >
         <div className="mx-auto max-w-6xl">
           <motion.div
@@ -103,7 +103,7 @@ export function ContactFooterSection() {
                 >
                   <SpotlightGlassCard
                     lightSurface
-                    className="flex h-full flex-col justify-between rounded-[26px] border border-black/10 bg-[#ece9e2] p-6"
+                    className="glass-card-light flex h-full flex-col justify-between rounded-[26px] p-6"
                   >
                     <p className="text-sm leading-relaxed text-black/80">&ldquo;{t.quote}&rdquo;</p>
                     <footer className="mt-6 border-t border-black/10 pt-4">
@@ -121,7 +121,7 @@ export function ContactFooterSection() {
       {/* Dark Editorial Contact & Giant Wordmark Footer */}
       <footer
         id="contact"
-        className="relative -mt-6 rounded-t-[36px] bg-[#09090b] px-4 pb-24 pt-24 text-white sm:rounded-t-[48px] sm:px-6 sm:pt-28"
+        className="relative -mt-6 rounded-t-[36px] bg-[#0b0c10]/85 px-4 pb-28 pt-24 text-white backdrop-blur-3xl sm:rounded-t-[48px] sm:px-6 sm:pt-28"
       >
         <div className="mx-auto max-w-6xl">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.15fr]">

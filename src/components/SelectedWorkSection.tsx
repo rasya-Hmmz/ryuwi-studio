@@ -169,7 +169,7 @@ export function SelectedWorkSection() {
   return (
     <section
       id="work"
-      className="relative -mt-6 rounded-t-[36px] bg-[#f4f2ee] px-4 py-20 text-[#121110] sm:rounded-t-[48px] sm:px-6 sm:py-28"
+      className="glass-sheet-light relative -mt-6 rounded-t-[36px] px-4 py-20 text-[#121110] sm:rounded-t-[48px] sm:px-6 sm:py-28"
     >
       <div className="mx-auto max-w-6xl">
         <motion.div
@@ -232,7 +232,7 @@ export function SelectedWorkSection() {
                   tilt
                   lightSurface
                   onClick={() => setSelected(work)}
-                  className="group cursor-pointer rounded-[28px] border border-black/10 bg-[#ece9e2] p-3.5 shadow-[0_20px_48px_-24px_rgba(0,0,0,0.22)]"
+                  className="glass-card-light group cursor-pointer rounded-[28px] p-3.5"
                 >
                   <div className="aspect-[16/10] overflow-hidden rounded-[20px]">
                     <WorkArtwork theme={work.visualTheme} />
