@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'KOVA Studio — Design. Build. Grow.',
+  title: 'RYUWI Studio — Design. Build. Grow.',
   description:
     'Independent digital design & engineering studio crafting editorial websites, luxury brand identities, and interactive web applications. Crafted by Rasya.',
   authors: [{ name: 'Rasya' }],

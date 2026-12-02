@@ -39,7 +39,7 @@ export function BeforeAfterShowcase() {
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-white/55">
-            Drag the divider to compare a plain wireframe layout with a refined KOVA architectural
+            Drag the divider to compare a plain wireframe layout with a refined RYUWI architectural
             flagship.
           </p>
         </motion.div>

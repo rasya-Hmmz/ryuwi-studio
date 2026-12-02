@@ -54,7 +54,7 @@ export function ContactFooterSection() {
               <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[1.2fr_1fr]">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#d6b483]">
-                    Why Brands Choose KOVA
+                    Why Brands Choose RYUWI
                   </p>
                   <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
                     40+ projects.
@@ -156,10 +156,10 @@ export function ContactFooterSection() {
               </p>
               <div className="mt-8 space-y-2 font-mono text-xs text-white/50">
                 <a
-                  href="mailto:hello@kovastudio.design"
+                  href="mailto:hello@ryuwistudio.design"
                   className="inline-block text-white/75 transition hover:text-[#e7cca1]"
                 >
-                  hello@kovastudio.design
+                  hello@ryuwistudio.design
                 </a>
                 <p>Available for Q2 / Q3 2026 commissions</p>
               </div>
@@ -281,10 +281,10 @@ export function ContactFooterSection() {
             className="mt-20 border-t border-white/10 pt-10"
           >
             <p className="select-none text-center font-serif text-[clamp(3.2rem,13vw,10.5rem)] leading-none tracking-tight text-white/[0.12]">
-              KOVA <span className="italic text-[#d6b483]/25">Studio</span>
+              RYUWI <span className="italic text-[#d6b483]/25">Studio</span>
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-white/45">
-              <span>© 2026 KOVA Studio. All rights reserved.</span>
+              <span>© 2026 RYUWI Studio. All rights reserved.</span>
               <span>
                 Crafted by <strong className="font-semibold text-[#e7cca1]">Rasya</strong>
               </span>

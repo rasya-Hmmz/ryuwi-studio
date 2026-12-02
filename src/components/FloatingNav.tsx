@@ -18,10 +18,10 @@ export function FloatingNav() {
       <header className="glass-nav-dark mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full px-4 sm:px-5">
         <a href="#top" className="flex items-center gap-2.5">
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#d6b483] font-mono text-[11px] font-semibold text-[#09090b]">
-            K
+            R
           </span>
           <span className="text-sm font-semibold tracking-tight text-white">
-            KOVA<span className="text-[#d6b483]">.</span>
+            RYUWI<span className="text-[#d6b483]">.</span>
           </span>
         </a>
 
