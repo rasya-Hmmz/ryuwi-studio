@@ -1,7 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { PROCESS_STEPS } from '@/lib/studio-data';
+import { SpotlightGlassCard } from './SpotlightGlassCard';
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 const DELIVERABLE_TAGS = [
   'Landing pages',
@@ -23,7 +27,13 @@ export function ProcessSection() {
       className="relative -mt-6 rounded-t-[36px] bg-[#09090b] px-4 py-24 text-white sm:rounded-t-[48px] sm:px-6 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.65, ease: EASE }}
+          className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
+        >
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#d6b483]">
               How We Work
@@ -37,15 +47,21 @@ export function ProcessSection() {
             What we build — from flagship websites to full-stack digital products, engineered for
             longevity and speed.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Typographic Deliverable Statement (inspired by Video 1) */}
-        <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2.5 border-y border-white/10 py-10 text-xl font-medium tracking-tight sm:text-3xl">
+        {/* Typographic Deliverable Statement */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.8 }}
+          className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2.5 border-y border-white/10 py-10 text-xl font-medium tracking-tight sm:text-3xl"
+        >
           {DELIVERABLE_TAGS.map((label, idx) => (
             <span
               key={label}
-              className={`transition-colors duration-300 ${
-                idx < 4 ? 'text-white' : 'text-white/40 hover:text-[#e7cca1]'
+              className={`cursor-default transition-colors duration-300 ${
+                idx < 4 ? 'text-white' : 'text-white/35 hover:text-[#e7cca1]'
               }`}
             >
               {label}
@@ -54,14 +70,15 @@ export function ProcessSection() {
               )}
             </span>
           ))}
-        </div>
+        </motion.div>
 
         {/* Interactive 4-Step Champagne Progress Timeline */}
         <div className="mt-14">
-          <div className="relative mb-8 hidden h-[2px] w-full bg-white/10 md:block">
-            <div
-              className="h-full bg-gradient-to-r from-[#d6b483] to-[#f0d8b1] transition-all duration-500"
-              style={{ width: `${((activeStep + 1) / PROCESS_STEPS.length) * 100}%` }}
+          <div className="relative mb-8 hidden h-[2px] w-full overflow-hidden rounded-full bg-white/10 md:block">
+            <motion.div
+              animate={{ width: `${((activeStep + 1) / PROCESS_STEPS.length) * 100}%` }}
+              transition={{ type: 'spring', stiffness: 220, damping: 28 }}
+              className="h-full bg-gradient-to-r from-[#d6b483] to-[#f4dec0]"
             />
           </div>
 
@@ -69,29 +86,35 @@ export function ProcessSection() {
             {PROCESS_STEPS.map((item, idx) => {
               const isSelected = idx === activeStep;
               return (
-                <button
+                <motion.div
                   key={item.step}
-                  type="button"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-50px' }}
+                  transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE }}
                   onMouseEnter={() => setActiveStep(idx)}
                   onClick={() => setActiveStep(idx)}
-                  className={`editorial-lift rounded-3xl border p-6 text-left transition ${
-                    isSelected
-                      ? 'border-[#d6b483]/50 bg-[#d6b483]/[0.08]'
-                      : 'border-white/10 bg-white/[0.03] hover:border-white/25'
-                  }`}
                 >
-                  <span
-                    className={`font-mono text-xs ${
-                      isSelected ? 'text-[#e7cca1]' : 'text-white/40'
+                  <SpotlightGlassCard
+                    className={`h-full cursor-pointer rounded-3xl border p-6 text-left transition-colors ${
+                      isSelected
+                        ? 'border-[#d6b483]/55 bg-[#d6b483]/[0.09]'
+                        : 'border-white/10 bg-white/[0.03] hover:border-white/25'
                     }`}
                   >
-                    {item.step}
-                  </span>
-                  <h3 className="mt-3 text-xl font-semibold tracking-tight text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-xs leading-relaxed text-white/60">{item.desc}</p>
-                </button>
+                    <span
+                      className={`font-mono text-xs ${
+                        isSelected ? 'text-[#e7cca1]' : 'text-white/40'
+                      }`}
+                    >
+                      {item.step}
+                    </span>
+                    <h3 className="mt-3 text-xl font-semibold tracking-tight text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-xs leading-relaxed text-white/60">{item.desc}</p>
+                  </SpotlightGlassCard>
+                </motion.div>
               );
             })}
           </div>
