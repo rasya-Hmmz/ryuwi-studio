@@ -228,12 +228,13 @@ export function SelectedWorkSection() {
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE }}
                 className={idx % 2 === 1 ? 'md:mt-10' : ''}
               >
-                <SpotlightGlassCard
-                  tilt
-                  lightSurface
-                  onClick={() => setSelected(work)}
-                  className="group cursor-pointer rounded-[28px] border border-black/10 bg-[#ece9e2] p-3.5 shadow-[0_20px_48px_-24px_rgba(0,0,0,0.22)]"
-                >
+                <div data-cursor="VIEW">
+                  <SpotlightGlassCard
+                    tilt
+                    lightSurface
+                    onClick={() => setSelected(work)}
+                    className="group cursor-pointer rounded-[28px] border border-black/10 bg-[#ece9e2] p-3.5 shadow-[0_20px_48px_-24px_rgba(0,0,0,0.22)]"
+                  >
                   <div className="aspect-[16/10] overflow-hidden rounded-[20px]">
                     <WorkArtwork theme={work.visualTheme} />
                   </div>
@@ -259,7 +260,8 @@ export function SelectedWorkSection() {
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
-                </SpotlightGlassCard>
+                  </SpotlightGlassCard>
+                </div>
               </motion.div>
             ))}
           </AnimatePresence>
