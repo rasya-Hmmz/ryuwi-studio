@@ -156,10 +156,10 @@ export function ContactFooterSection() {
               </p>
               <div className="mt-8 space-y-2 font-mono text-xs text-white/50">
                 <a
-                  href="mailto:hello@ryuwistudio.design"
-                  className="inline-block text-white/75 transition hover:text-[#e7cca1]"
+                  href="mailto:rasya.hmmz@gmail.com"
+                  className="inline-block text-white/80 transition hover:text-[#e7cca1]"
                 >
-                  hello@ryuwistudio.design
+                  rasya.hmmz@gmail.com
                 </a>
                 <p>Available for Q2 / Q3 2026 commissions</p>
               </div>
